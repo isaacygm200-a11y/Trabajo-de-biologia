@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Aventura Galáctica en Biología!</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="planets"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="particle-container"></div>
+
+    <header class="floating-header">
+        <div class="header-controls">
+            <div id="login-container">
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID_HERE"
+                     data-context="signin"
+                     data-ux_mode="popup"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-shape="rectangular"
+                     data-theme="outline"
+                     data-text="signin_with"
+                     data-size="medium"
+                     data-logo_alignment="left">
+                </div>
+                <div id="user-info" style="display: none;">
+                    <img id="user-avatar" src="" alt="Avatar" style="width: 30px; height: 30px; border-radius: 50%; margin-right: 10px;">
+                    <span id="user-name"></span>
+                    <button id="logout-btn" onclick="handleLogout()">Cerrar Sesión</button>
+                </div>
+            </div>
+            <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()">🌙 Modo Oscuro</button>
+            <button id="achievements-btn" class="achievements-btn" onclick="showAchievements()">🏆 Logros</button>
+        </div>
+        <h1 class="glow-text">🚀 ¡Aventura Galáctica en Biología! 🌌</h1>
+        <p class="glow-text">¡Explora el universo de la vida con magia cuántica y diversión interdimensional!</p>
+    </header>
+
+    <nav class="space-nav" role="navigation" aria-label="Navegación principal de secciones">
+        <button class="planet-btn" onclick="showSection('intro')" aria-label="Ir a la sección de Introducción">🌟 Introducción</button>
+        <button class="planet-btn" onclick="showSection('cells')" aria-label="Ir a la sección de Células">🧬 Células</button>
+        <button class="planet-btn" onclick="showSection('plants')" aria-label="Ir a la sección de Plantas">🌱 Plantas</button>
+        <button class="planet-btn" onclick="showSection('animals')" aria-label="Ir a la sección de Animales">🦁 Animales</button>
+        <button class="planet-btn" onclick="showSection('human')" aria-label="Ir a la sección de Cuerpo Humano">💖 Cuerpo Humano</button>
+        <button class="planet-btn" onclick="showSection('lab')" aria-label="Ir a la sección de Lab Virtual">🔬 Lab Virtual</button>
+        <button class="planet-btn" onclick="showSection('game')" aria-label="Ir a la sección de Juego Interactivo">🎮 Juego Interactivo</button>
+        <button class="planet-btn" onclick="showSection('gallery')" aria-label="Ir a la sección de Galería">🖼️ Galería</button>
+        <button class="planet-btn" onclick="showSection('glossary')" aria-label="Ir a la sección de Glosario">📚 Glosario</button>
+        <button class="planet-btn" onclick="showSection('videos')" aria-label="Ir a la sección de Videos">🎥 Videos</button>
+        <button class="planet-btn" onclick="showSection('chatbot')" aria-label="Ir a la sección de Chatbot">🤖 Chatbot</button>
+        <button id="theme-toggle" class="theme-btn" onclick="toggleTheme()" aria-label="Cambiar entre modo oscuro y claro">🌙</button>
+    </nav>
+
+    <main class="galaxy-main">
+        <section id="intro" class="space-section active">
+            <h2 class="section-title">🌌 ¡Bienvenidos a la Aventura Galáctica!</h2>
+            <p>¡Prepárate para un viaje épico a través del universo de la vida! La biología es la ciencia que estudia todo lo vivo, desde células diminutas hasta planetas enteros de biodiversidad.</p>
+            <div class="interactive">
+                <button class="launch-btn" onclick="launchRocket()">🚀 ¡Lanza el cohete explorador!</button>
+                <div id="rocket-launch" class="rocket"></div>
+            </div>
+            <div class="interactive">
+                <button class="magic-btn" onclick="createGalaxy()">🌌 ¡Crea tu propia galaxia!</button>
+                <div id="galaxy-creation" class="galaxy-creator"></div>
+            </div>
+            <div class="mini-game">
+                <h3>🎮 Mini-Juego: Explorador Espacial</h3>
+                <p>¡Responde preguntas para explorar planetas biológicos!</p>
+                <button class="game-btn" onclick="startIntroGame()">🚀 ¡Comenzar Exploración!</button>
+                <div id="intro-game" class="game-container">
+                    <div id="question-display"></div>
+                    <div id="options-display"></div>
+                    <div id="game-score">Puntuación: 0</div>
+                </div>
+            </div>
+            <p>¡Haz clic en los planetas arriba para comenzar tu aventura interestelar!</p>
+        </section>
+
+        <section id="cells" class="space-section">
+            <h2 class="section-title">🧬 Las Células: Bloques Cósmicos de la Vida</h2>
+            <p>¡Cada célula es como una estrella en miniatura! Todo ser vivo está hecho de estas maravillas microscópicas que se dividen y crecen constantemente.</p>
+            <div class="interactive">
+                <button class="magic-btn" onclick="animateCell()">✨ ¡Haz magia cuántica con la célula!</button>
+                <div id="cell-animation" class="cell"></div>
+            </div>
+            <div class="interactive">
+                <button class="grow-btn" onclick="cellDivisionGame()">🔬 ¡Juega a la división celular!</button>
+                <div id="cell-game" class="cell-game"></div>
+            </div>
+            <div class="mini-game">
+                <h3>🎮 Mini-Juego: División Celular</h3>
+                <p>¡Ayuda a las células a dividirse correctamente! Haz clic en las células para dividirlas y ganar puntos.</p>
+                <button class="game-btn" onclick="startCellGame()">🧬 ¡Comenzar División!</button>
+                <div id="cells-game" class="game-container">
+                    <div id="cell-field" style="width: 100%; height: 200px; background: #000033; position: relative; border: 2px solid #00ff00; border-radius: 10px;"></div>
+                    <div id="cell-score">Puntuación: 0</div>
+                </div>
+            </div>
+            <p>¿Sabías que tu cuerpo tiene trillones de células trabajando como un equipo galáctico?</p>
+        </section>
+
+        <section id="plants" class="space-section">
+            <h2 class="section-title">🌱 Las Plantas: Fábricas Verdes del Espacio</h2>
+            <p>¡Las plantas son como estaciones espaciales verdes! Convierten la luz del sol en energía y producen oxígeno para todo el universo.</p>
+            <div class="interactive">
+                <button class="grow-btn" onclick="growPlant()">🌿 ¡Haz florecer la planta mágica!</button>
+                <div id="plant-growth" class="plant"></div>
+            </div>
+            <div class="interactive">
+                <button class="discover-btn" onclick="photosynthesisSim()">☀️ ¡Simula la fotosíntesis!</button>
+                <div id="photosynthesis-sim" class="photosynthesis-sim"></div>
+            </div>
+            <p>Arrastra las partes de la planta a su lugar correcto en esta galaxia:</p>
+            <div id="drag-drop" class="drag-drop">
+                <div class="draggable" draggable="true">🌿 Raíz</div>
+                <div class="draggable" draggable="true">🌱 Tallo</div>
+                <div class="draggable" draggable="true">🍃 Hoja</div>
+                <div class="drop-zone" id="root-zone">🌍 Raíz aquí</div>
+                <div class="drop-zone" id="stem-zone">🚀 Tallo aquí</div>
+                <div class="drop-zone" id="leaf-zone">🌌 Hoja aquí</div>
+            </div>
+            <div class="mini-game">
+                <h3>🎮 Mini-Juego: Ciclo de Vida de la Planta</h3>
+                <p>¡Ayuda a la planta a crecer desde semilla hasta flor! Haz clic en las etapas correctas.</p>
+                <button class="game-btn" onclick="startPlantGame()">🌱 ¡Comenzar Crecimiento!</button>
+                <div id="plants-game" class="game-container">
+                    <div id="plant-stages" style="display: flex; justify-content: space-around; margin: 20px 0;">
+                        <div class="stage" data-stage="seed">🌰 Semilla</div>
+                        <div class="stage" data-stage="sprout">🌱 Brote</div>
+                        <div class="stage" data-stage="plant">🌿 Planta</div>
+                        <div class="stage" data-stage="flower">🌸 Flor</div>
+                    </div>
+                    <div id="plant-score">Puntuación: 0</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="animals" class="space-section">
+            <h2 class="section-title">🦁 Los Animales: Criaturas de las Estrellas</h2>
+            <p>¡Hay millones de especies animales en este vasto universo! Desde insectos diminutos hasta ballenas gigantes, cada uno tiene su propio planeta.</p>
+            <div class="interactive">
+                <button class="discover-btn" onclick="showAnimal()">🔭 ¡Descubre una criatura estelar!</button>
+                <div id="animal-display"></div>
+            </div>
+            <div class="interactive">
+                <button class="magic-btn" onclick="animalEvolution()">🦕 ¡Evoluciona animales!</button>
+                <div id="animal-evolution" class="animal-evolution"></div>
+            </div>
+            <div class="mini-game">
+                <h3>🎮 Mini-Juego: Emparejamiento de Hábitats</h3>
+                <p>¡Empareja a los animales con sus hábitats correctos! Arrastra los animales a sus hogares.</p>
+                <button class="game-btn" onclick="startAnimalGame()">🦁 ¡Comenzar Emparejamiento!</button>
+                <div id="animals-game" class="game-container">
+                    <div id="animal-matches" style="display: flex; flex-wrap: wrap; justify-content: space-around; margin: 20px 0;">
+                        <div class="animal-item" data-animal="lion">🦁 León</div>
+                        <div class="animal-item" data-animal="fish">🐠 Pez</div>
+                        <div class="animal-item" data-animal="bird">🐦 Pájaro</div>
+                        <div class="habitat-zone" data-habitat="savanna">🌾 Sabana</div>
+                        <div class="habitat-zone" data-habitat="ocean">🌊 Océano</div>
+                        <div class="habitat-zone" data-habitat="sky">☁️ Cielo</div>
+                    </div>
+                    <div id="animal-score">Puntuación: 0</div>
+                </div>
+            </div>
+            <p>¿Cuál es tu criatura favorita del cosmos?</p>
+        </section>
+
+        <section id="human" class="space-section">
+            <h2 class="section-title">💖 El Cuerpo Humano: Nave Espacial Viviente</h2>
+            <p>¡Tu cuerpo es como una nave espacial avanzada! Sistemas que trabajan en perfecta armonía para mantenerte vivo en esta misión cósmica.</p>
+            <div class="interactive">
+                <button class="beat-btn" onclick="heartbeat()">💓 ¡Siente el pulso del corazón galáctico!</button>
+                <div id="heart-beat" class="heart"></div>
+            </div>
+            <div class="interactive">
+                <button class="grow-btn" onclick="bodySystemsGame()">🫀 ¡Explora los sistemas del cuerpo!</button>
+                <div id="body-systems" class="body-systems"></div>
+            </div>
+            <p>El corazón late como un tambor cósmico, bombeando vida a través de tu universo interno.</p>
+        </section>
+
+        <section id="lab" class="space-section">
+            <h2 class="section-title">🔬 Laboratorio Virtual: Experimentos Cósmicos</h2>
+            <p>¡Bienvenido al laboratorio más avanzado de la galaxia! Aquí puedes experimentar con la vida misma.</p>
+            <div class="interactive">
+                <button class="magic-btn" onclick="createLife()">🧪 ¡Crea vida artificial!</button>
+                <div id="life-creation" class="life-lab"></div>
+            </div>
+            <div class="interactive">
+                <button class="grow-btn" onclick="evolveSpecies()">🦕 ¡Evoluciona especies!</button>
+                <div id="evolution-sim" class="evolution-lab"></div>
+            </div>
+            <div class="interactive">
+                <button class="discover-btn" onclick="dnaSequencing()">🧬 ¡Secuencia ADN!</button>
+                <div id="dna-seq" class="dna-sequencing"></div>
+            </div>
+            <div class="mini-game">
+                <h3>🎮 Mini-Juego: Experimentos Científicos</h3>
+                <p>¡Realiza experimentos para ganar puntos! Mezcla elementos químicos correctamente.</p>
+                <button class="game-btn" onclick="startLabGame()">🧪 ¡Comenzar Experimentos!</button>
+                <div id="lab-game" class="game-container">
+                    <div id="lab-equipment" style="display: flex; flex-wrap: wrap; justify-content: space-around; margin: 20px 0;">
+                        <div class="chemical" data-element="water">💧 Agua</div>
+                        <div class="chemical" data-element="acid">🧪 Ácido</div>
+                        <div class="chemical" data-element="base">⚗️ Base</div>
+                        <div class="chemical" data-element="salt">🧂 Sal</div>
+                    </div>
+                    <div id="reaction-result"></div>
+                    <div id="lab-score">Puntuación: 0</div>
+                </div>
+            </div>
+            <p>¡Experimenta y descubre los secretos del universo vivo!</p>
+        </section>
+
+        <section id="game" class="space-section">
+            <h2 class="section-title">🎮 Juego Interactivo: ¡Aventura Biológica Galáctica!</h2>
+            <p>¡Embárcate en una aventura épica! Colecciona células, evita obstáculos y aprende biología de forma divertida.</p>
+            <div class="interactive">
+                <button class="launch-btn" onclick="startBiologyAdventure()">🚀 ¡Inicia la aventura!</button>
+                <div id="biology-game" class="biology-game">
+                    <div id="game-canvas" style="width: 100%; height: 400px; background: linear-gradient(to bottom, #000033, #000066); position: relative; overflow: hidden; border: 2px solid #00ffff; border-radius: 10px;">
+                        <div id="player" style="position: absolute; bottom: 20px; left: 50px; width: 30px; height: 30px; background: #ff6b6b; border-radius: 50%;"></div>
+                        <div id="score-display" style="position: absolute; top: 10px; left: 10px; color: #ffd700; font-size: 1.2em;">Puntuación: 0</div>
+                        <div id="lives-display" style="position: absolute; top: 10px; right: 10px; color: #ff69b4; font-size: 1.2em;">Vidas: 3</div>
+                    </div>
+                    <div id="game-controls" style="margin-top: 20px; text-align: center;">
+                        <button onclick="moveLeft()" style="margin: 0 10px;">⬅️ Izquierda</button>
+                        <button onclick="moveRight()" style="margin: 0 10px;">➡️ Derecha</button>
+                        <button onclick="jump()" style="margin: 0 10px;">⬆️ Saltar</button>
+                        <button onclick="collectItem()" style="margin: 0 10px;">✋ Recolectar</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mini-game">
+                <h3>🎮 Mini-Juego: Trivia Biológica</h3>
+                <p>¡Responde preguntas de biología para ganar puntos y desbloquear niveles!</p>
+                <button class="game-btn" onclick="startTriviaGame()">🧠 ¡Comenzar Trivia!</button>
+                <div id="trivia-game" class="game-container">
+                    <div id="trivia-question"></div>
+                    <div id="trivia-options"></div>
+                    <div id="trivia-score">Puntuación: 0</div>
+                </div>
+            </div>
+            <p>¡Usa los controles para moverte, saltar y recolectar células mientras aprendes biología!</p>
+        </section>
+
+        <section id="gallery" class="space-section">
+            <h2 class="section-title">🖼️ Galería Biológica: Imágenes del Universo Vivo</h2>
+            <p>¡Explora fascinantes imágenes del mundo biológico! Haz clic en cualquier imagen para verla en detalle.</p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="zoomImage('https://via.placeholder.com/400x300/00ff00/ffffff?text=Célula+Vegetal')" tabindex="0" role="button" aria-label="Ver imagen ampliada de célula vegetal">
+                    <img src="https://via.placeholder.com/400x300/00ff00/ffffff?text=Célula+Vegetal" alt="Imagen microscópica de una célula vegetal mostrando la pared celular verde, cloroplastos y núcleo central">
+                    <h4>🧬 Célula Vegetal</h4>
+                    <p>Observa la estructura interna de una célula vegetal con su pared celular y cloroplastos.</p>
+                </div>
+                <div class="gallery-item" onclick="zoomImage('https://via.placeholder.com/400x300/ff69b4/ffffff?text=ADN+Helix')" tabindex="0" role="button" aria-label="Ver imagen ampliada de la estructura del ADN">
+                    <img src="https://via.placeholder.com/400x300/ff69b4/ffffff?text=ADN+Helix" alt="Representación tridimensional de la doble hélice del ADN, mostrando las bases nitrogenadas conectadas por puentes de hidrógeno">
+                    <h4>🧬 Estructura del ADN</h4>
+                    <p>La famosa doble hélice que contiene toda la información genética.</p>
+                </div>
+                <div class="gallery-item" onclick="zoomImage('https://via.placeholder.com/400x300/ffd700/000000?text=Fotosíntesis')" tabindex="0" role="button" aria-label="Ver imagen ampliada del proceso de fotosíntesis">
+                    <img src="https://via.placeholder.com/400x300/ffd700/000000?text=Fotosíntesis" alt="Diagrama del proceso de fotosíntesis mostrando hojas verdes absorbiendo luz solar y produciendo oxígeno">
+                    <h4>☀️ Fotosíntesis</h4>
+                    <p>Cómo las plantas convierten la luz solar en energía química.</p>
+                </div>
+                <div class="gallery-item" onclick="zoomImage('https://via.placeholder.com/400x300/87ceeb/ffffff?text=Ecosistema')" tabindex="0" role="button" aria-label="Ver imagen ampliada de ecosistema marino">
+                    <img src="https://via.placeholder.com/400x300/87ceeb/ffffff?text=Ecosistema" alt="Vista submarina de un arrecife de coral con peces de colores, algas y corales diversos">
+                    <h4>🌊 Ecosistema Marino</h4>
+                    <p>La increíble biodiversidad de los océanos de nuestro planeta.</p>
+                </div>
+                <div class="gallery-item" onclick="zoomImage('https://via.placeholder.com/400x300/ff4500/ffffff?text=Evolución')" tabindex="0" role="button" aria-label="Ver imagen ampliada de evolución de especies">
+                    <img src="https://via.placeholder.com/400x300/ff4500/ffffff?text=Evolución" alt="Línea temporal mostrando la evolución de especies desde organismos simples hasta formas de vida complejas">
+                    <h4>🦕 Evolución</h4>
+                    <p>El fascinante proceso de cambio de las especies a lo largo del tiempo.</p>
+                </div>
+                <div class="gallery-item" onclick="zoomImage('https://via.placeholder.com/400x300/9370db/ffffff?text=Microorganismos')" tabindex="0" role="button" aria-label="Ver imagen ampliada de microorganismos">
+                    <img src="https://via.placeholder.com/400x300/9370db/ffffff?text=Microorganismos" alt="Vista microscópica de diversos microorganismos incluyendo bacterias, protozoos y levaduras">
+                    <h4>🔬 Microorganismos</h4>
+                    <p>El mundo invisible pero vital de las bacterias y otros microbios.</p>
+                </div>
+            </div>
+            <div class="interactive">
+                <button class="discover-btn" onclick="showEducationalVideo('cells')">🎥 ¡Ver Video Educativo!</button>
+            </div>
+        </section>
+
+        <section id="glossary" class="space-section">
+            <h2 class="section-title">📚 Glosario Interactivo: Términos Biológicos</h2>
+            <p>¡Aprende términos importantes de biología! Haz clic en cualquier término para ver su definición detallada.</p>
+            <div class="glossary-search">
+                <input type="text" id="glossary-search" placeholder="Buscar términos..." onkeyup="filterGlossary()">
+            </div>
+            <div class="glossary-grid">
+                <div class="glossary-term" onclick="showDefinition('célula')">
+                    <h4>🧬 Célula</h4>
+                    <p>Unidad básica de la vida, capaz de realizar todas las funciones vitales.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('adn')">
+                    <h4>🧬 ADN</h4>
+                    <p>Molécula que contiene la información genética heredada.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('fotosíntesis')">
+                    <h4>☀️ Fotosíntesis</h4>
+                    <p>Proceso por el cual las plantas convierten luz en energía química.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('evolución')">
+                    <h4>🦕 Evolución</h4>
+                    <p>Cambio gradual de las especies a lo largo del tiempo.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('ecosistema')">
+                    <h4>🌍 Ecosistema</h4>
+                    <p>Comunidad de organismos que interactúan con su entorno.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('mitosis')">
+                    <h4>🔄 Mitosis</h4>
+                    <p>División celular que produce células idénticas.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('homeostasis')">
+                    <h4>⚖️ Homeostasis</h4>
+                    <p>Mantenimiento del equilibrio interno del organismo.</p>
+                </div>
+                <div class="glossary-term" onclick="showDefinition('biodiversidad')">
+                    <h4>🌈 Biodiversidad</h4>
+                    <p>Variedad de vida en la Tierra a diferentes niveles.</p>
+                </div>
+            </div>
+            <div class="interactive">
+                <button class="discover-btn" onclick="showEducationalVideo('lab')">🎥 ¡Ver Video de Laboratorio!</button>
+            </div>
+        </section>
+
+        <!-- Modal para imágenes ampliadas -->
+        <div id="image-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <img id="zoomed-image" src="" alt="Imagen ampliada">
+                <p id="image-caption"></p>
+            </div>
+        </div>
+
+        <section id="videos" class="space-section">
+            <h2 class="section-title">🎥 Videos Educativos: Viajes Visuales por la Biología</h2>
+            <p>¡Embárcate en aventuras visuales a través del mundo de la biología! Estos videos te llevarán a lugares fascinantes del universo vivo.</p>
+            <div class="video-grid">
+                <div class="video-item">
+                    <h4>🧬 El Mundo de las Células</h4>
+                    <p>Descubre cómo funcionan las células, las unidades básicas de la vida.</p>
+                    <button class="video-btn" onclick="playVideo('cells')">▶️ Ver Video</button>
+                </div>
+                <div class="video-item">
+                    <h4>🌱 La Vida de las Plantas</h4>
+                    <p>Explora cómo las plantas convierten la luz en energía y crean oxígeno.</p>
+                    <button class="video-btn" onclick="playVideo('plants')">▶️ Ver Video</button>
+                </div>
+                <div class="video-item">
+                    <h4>🦁 El Reino Animal</h4>
+                    <p>Conoce la increíble diversidad de animales en nuestro planeta.</p>
+                    <button class="video-btn" onclick="playVideo('animals')">▶️ Ver Video</button>
+                </div>
+                <div class="video-item">
+                    <h4>💖 El Cuerpo Humano</h4>
+                    <p>Viaja dentro del cuerpo humano y descubre sus maravillas.</p>
+                    <button class="video-btn" onclick="playVideo('human')">▶️ Ver Video</button>
+                </div>
+                <div class="video-item">
+                    <h4>🔬 Experimentos Científicos</h4>
+                    <p>Observa experimentos fascinantes que revelan los secretos de la vida.</p>
+                    <button class="video-btn" onclick="playVideo('lab')">▶️ Ver Video</button>
+                </div>
+                <div class="video-item">
+                    <h4>🌍 Ecosistemas y Biodiversidad</h4>
+                    <p>Comprende cómo todos los seres vivos están conectados en la Tierra.</p>
+                    <button class="video-btn" onclick="playVideo('ecosystems')">▶️ Ver Video</button>
+                </div>
+            </div>
+            <div class="interactive">
+                <button class="discover-btn" onclick="showRandomVideo()">🎲 ¡Video Aleatorio!</button>
+            </div>
+        </section>
+
+        <section id="chatbot" class="space-section">
+            <h2 class="section-title">🤖 Chatbot Educativo: Tu Guía Biológico</h2>
+            <p>¡Pregúntale a nuestro asistente inteligente sobre biología! Está aquí para ayudarte a aprender de forma divertida.</p>
+            <div class="chatbot-container">
+                <div id="chat-messages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            ¡Hola! Soy tu asistente biológico. Pregúntame sobre células, plantas, animales, el cuerpo humano o cualquier tema de biología. ¿Qué te gustaría saber?
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Escribe tu pregunta aquí..." onkeypress="handleChatKeyPress(event)">
+                    <button onclick="sendMessage()" class="send-btn">📤 Enviar</button>
+                </div>
+                <div class="quick-questions">
+                    <button onclick="askQuickQuestion('¿Qué es una célula?')" class="quick-btn">🧬 ¿Qué es una célula?</button>
+                    <button onclick="askQuickQuestion('¿Cómo crecen las plantas?')" class="quick-btn">🌱 ¿Cómo crecen las plantas?</button>
+                    <button onclick="askQuickQuestion('¿Cuántos huesos tiene el cuerpo humano?')" class="quick-btn">💀 ¿Cuántos huesos tiene el cuerpo humano?</button>
+                    <button onclick="askQuickQuestion('¿Qué es la fotosíntesis?')" class="quick-btn">☀️ ¿Qué es la fotosíntesis?</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para imágenes ampliadas -->
+        <div id="image-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <img id="zoomed-image" src="" alt="Imagen ampliada">
+                <p id="image-caption"></p>
+            </div>
+        </div>
+
+        <!-- Modal para definiciones del glosario -->
+        <div id="definition-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeDefinitionModal()">&times;</span>
+                <h3 id="term-title"></h3>
+                <p id="term-definition"></p>
+                <div id="term-examples"></div>
+            </div>
+        </div>
+
+        <!-- Modal para videos -->
+        <div id="video-modal" class="modal" style="display: none;">
+            <div class="modal-content video-modal-content">
+                <span class="close-modal" onclick="closeVideoModal()">&times;</span>
+                <div id="video-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="space-footer">
+        <p>🌟 ¡Sigue explorando el universo de la biología, joven astronauta! 🚀</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
